@@ -1,11 +1,38 @@
 public class Board {
-    public static int[][] createBoard(int rows, int colums){}
+    public static int[][] createBoard(int rows, int columns){
+        int[][] board = new int[rows][columns];
+        for(int x = 0; x < rows; x ++){
+            for(int y = 0; y < columns; y ++){
+                board[x][y] = 0;
+            }
+        }
 
-    public static int rowCount(int[][] board){}
+        return board;
+    }
 
-    public static int columnCount(int[][] board){}
+    public static int rowCount(int[][] board){
+        int num_rows = board.length;
+        return num_rows;
+    }
 
-    public static boolean valid(int[][] board, int row, int column){}
+    public static int columnCount(int[][] board){
+        int num_column = board[0].length;
+        return num_column;
+    }
+
+    public static boolean valid(int[][] board, int row, int column){
+        int rows = rowCount(board);
+        int columns = columnCount(board);
+        boolean validity;
+        if(row >= 0 && column >= 0 && row < rows && column < columns){
+            validity = true;
+        }
+        else{
+            validity = false;
+        }
+        
+        return validity;
+    }
 
     public static boolean canPlay(int[][] board, int column){}
 
