@@ -35,7 +35,7 @@ public class Board {
 
     public static boolean canPlay(int[][] board, int column){
         int rows = rowCount(board);
-        boolean existence;
+        boolean existence = false;
         for(int row = 0; row < rows; row ++){
             if(board[row][column] == 0){
                 existence = true;
@@ -48,13 +48,56 @@ public class Board {
         return existence;
     }
 
-    public static int play(int[][] board, int column, int piece){}
+    public static int play(int[][] board, int column, int piece){
+        int row = rowCount(board);
 
-    public static int removeLastPlay(int[][] board, int column){}
+        int judgement = -1;
+        while(row >= -1){
+            row --;
+            if(board[row][column] == 0){
+                board[row][column] = piece;
+                judgement = row;;
+            }
+        }
+        
+        return judgement;
 
-    public static boolean full(int[][] board){}
+        
+    }
 
-    public static boolean winlnRow(int[][] board, int row, int piece, int length){}
+    public static int removeLastPlay(int[][] board, int column){
+        int judgement = -1;
+        int row = 0;
+
+        while(row < rowCount(board)){
+            if(board[row][column] != 0){
+                board[row][column] = 0;
+                judgement = row;
+            }
+
+            row ++;
+        }
+        return judgement;
+    }
+
+    public static boolean full(int[][] board){
+        boolean judgement = true;
+        for(int row = 0; row < rowCount(board); row ++){
+            for(int column = 0; column < columnCount(board); column ++){
+                if(board[row][column] == 0){
+                    judgement = false;
+                }
+            }
+        }
+
+        return judgement;
+    }
+
+    public static boolean winlnRow(int[][] board, int row, int piece, int length){
+        boolean judgement = false;
+
+        for
+    }
 
     public static boolean winlnColumn(int[][] board, int column, int piece, int length){}
 
