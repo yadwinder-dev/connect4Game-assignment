@@ -96,14 +96,104 @@ public class Board {
     public static boolean winlnRow(int[][] board, int row, int piece, int length){
         boolean judgement = false;
 
-        for
+        for(int column = 0; column <= (columnCount(board) - length); column ++){
+            int count = 0;
+            boolean L = false;
+            for(int check = 0; check < length; check ++){
+                if(board[row][column + check] == piece){
+                    count ++;
+                    if(count == 1 || count == length){
+                        if(board[row + 1][column + check] == piece || board[row - 1][column + check] == piece){
+                            L = true;
+                        }
+                    }
+                }
+            }
+            if(count == length && L == true){
+                judgement = true;
+            }
+        }
+        return judgement;
     }
 
-    public static boolean winlnColumn(int[][] board, int column, int piece, int length){}
+    public static boolean winlnColumn(int[][] board, int column, int piece, int length){
+        boolean judgement = false;
 
-    public static boolean winInDiagonalBackslash(int[][] board, int piece, int length){}
+        for(int row = 0; row <= (rowCount(board) - length); row ++){
+            int count = 0;
+            boolean L = false;
+            for(int check = 0; check < length; check ++){
+                if(board[row + check][column] == piece){
+                    count ++;
+                    if(count == 1 || count == length){
+                        if(board[row + check][column + 1] == piece || board[row + check][column - 1] == piece){
+                            L = true;
+                        }
+                    }
+                }
+            }
+            if(count == length && L == true){
+                judgement = true;
+            }
+        }
+        return judgement;
+    }
 
-    public static boolean winInDiagonalForwardslash(int[][] board, int piece, int length){}
+    public static boolean winlnDiagonalBackslash(int[][] board, int piece, int length){
+        boolean judgement = false;
+
+        for(int row = 0; row <= (rowCount(board) - length); row ++){
+            for(int column = 0; column <= (columnCount(board) - length); column ++){
+                int count = 0;
+                boolean L = false;
+                for(int check = 0; check < length; check ++){
+                    if(board[row + check][column + check] == piece){
+                        count ++;
+                        if(count == 1 || count == length){
+                            if((row != 0 || column != (columnCount(board) - 1)) && board[row + check - 1][column + check + 1] == piece){
+                                L = true;
+                            }
+                            else if((row != (rowCount(board) - 1) || column != 0) && board[row + check + 1][column + check - 1] == piece){
+                                L = true;
+                            }
+                        }
+                    }
+                }
+                if(count == 3 && L == true){
+                    judgement = true;
+                }
+            }
+        }
+        return judgement;
+    }
+
+    public static boolean winlnDiagonalForwardslash(int[][] board, int piece, int length){
+        boolean judgement = false;
+
+        for(int row = 0; row <= (rowCount(board) - length); row ++){
+            for(int column = 0; column <= (columnCount(board) - length); column ++){
+                int count = 0;
+                boolean L = false;
+                for(int check = 0; check < length; check ++){
+                    if(board[row + check][column - check] == piece){
+                        count ++;
+                        if(count == 1 || count == length){
+                            if((row != 0 || column != 0) && board[row + check - 1][column + check - 1] == piece){
+                                L = true;
+                            }
+                            else if((row != (rowCount(board) - 1) || column != (columnCount(board) - 1)) && board[row + check + 1][column + check + 1] == piece){
+                                L = true;
+                            }
+                        }
+                    }
+                }
+                if(count == 3 && L == true){
+                    judgement = true;
+                }
+            }
+        }
+        return judgement;
+    }
 
     public static int[] hint(int[][] board, int piece, int length){}
 }
